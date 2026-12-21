@@ -1,0 +1,49 @@
+schema_version: 1
+
+context:
+  version: "0.7.4"
+
+package:
+  name: wand
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/w/wand/wand-${{ version }}.tar.gz
+  sha256: 97de7565a8c37a89829925092af74d7b39ed18c098455db82ba58573a50422b1
+
+build:
+  noarch: python
+  number: 0
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools >=77.0
+  run:
+    - python >=${{ python_min }}
+    - imagemagick
+
+tests:
+  - python:
+      imports:
+        - wand
+        - wand.image
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - '*'
+
+about:
+  homepage: https://github.com/emcconville/wand
+  license: MIT
+  license_file: LICENSE
+  summary: Wand is a ctypes-based simple ImageMagick binding for Python
+  documentation: https://docs.wand-py.org
+  repository: https://github.com/emcconville/wand
+
+extra:
+  recipe-maintainers:
+    - kellend-git
+    - r78v10a07
